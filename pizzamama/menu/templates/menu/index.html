@@ -1,0 +1,31 @@
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Menu des pizzas</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'menu/css/style.css' %}">
+</head>
+<body>
+    <a href="{% url 'main:index' %}">
+        <img id="small_logo" src="{% static 'menu/img/small_logo.png' %}">
+    </a>
+    <div class="menu-title">
+        <h1>Les pizzas</h1>
+    </div>
+    <div class="menu-list">
+        {% for pizza in pizzas %}
+            <div class="menu-list-item">
+                <span class="menu-list-item-title">{{ pizza.nom }}</span>
+                <span class="menu-list-item-price">{{ pizza.prix | floatformat:2 }}€</span>
+                <span class="menu-list-item-ingredients">{{ pizza.ingredients }}</span>
+                {% if pizza.vegetarienne %}
+                    <span class="menu-list-item-vegetarienne">VEGETARIENNE</span>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
